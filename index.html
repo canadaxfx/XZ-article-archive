@@ -622,8 +622,11 @@ h1 .hi{font-style:italic;font-weight:700;color:var(--gold)}
 .pl-bgm-cnt{flex-shrink:0;color:#9ca3af;font-variant-numeric:tabular-nums}
 .pl-bgm-chev{flex-shrink:0;color:#9ca3af;transition:transform .15s}
 .pl-bgm-sum[aria-expanded="true"] .pl-bgm-chev{transform:rotate(180deg)}
-.pl-bgm-wrap{margin-top:5px;max-height:150px;overflow-y:auto;overscroll-behavior:contain;padding-right:2px}
+.pl-bgm-wrap{margin-top:5px}
 .pl-bgm-wrap[hidden]{display:none}
+.pl-bgm-wrap .pl-bgm-grid{max-height:150px;overflow-y:auto;overscroll-behavior:contain;padding-right:2px}
+.pl-bgm-close{display:block;width:100%;margin-top:5px;padding:4px 0;font:inherit;font-size:11.5px;font-weight:600;color:#fff;background-color:var(--gold);border:none;border-radius:6px;cursor:pointer}
+.pl-bgm-close:hover{opacity:.88}
 .pl-bgm-tools{display:flex;gap:6px;margin-bottom:3px}
 .pl-bgm-tools button{font:inherit;font-size:10px;color:#6b7280;background:none;border:1px solid #e5e7eb;border-radius:4px;padding:1px 6px;cursor:pointer}
 .pl-bgm-tools button:hover{border-color:rgba(var(--gold-dr),.5);color:#374151}
@@ -876,6 +879,7 @@ if (location.hostname.includes('github.io') && !localStorage.getItem('cfBannerDi
     <div class="pl-bgm-wrap" id="bgmListWrap" hidden>
       <div class="pl-bgm-tools"><button onclick="bgmAll(true)">全选 All</button><button onclick="bgmAll(false)">全不选 None</button></div>
       <div class="pl-bgm-grid" id="bgmGrid"></div>
+      <button class="pl-bgm-close" onclick="bgmToggleList(false)">收起 ▲ Close</button>
     </div>
     <div class="pl-bgm-hd">
       <span class="pl-read-lbl">🎵 音乐</span>
@@ -1905,15 +1909,14 @@ function _syncBgmBtn(){
     document.getElementById('bgmCnt').textContent='已选 '+_bgmSel.size+'/'+BGM_TRACKS.length;
   }
 }
-// Open/close the track list; remembered per visitor.
-const BGM_OPEN_KEY='xzBgmListOpen';
+// Open/close the track list. Not remembered: it starts folded each time the reader opens,
+// so the open list never pushes the reading queue out of view.
 function bgmToggleList(force){
   const w=document.getElementById('bgmListWrap'),b=document.getElementById('bgmSum');
   const open=typeof force==='boolean'?force:w.hidden;
   w.hidden=!open;b.setAttribute('aria-expanded',open);
-  try{localStorage.setItem(BGM_OPEN_KEY,open?'1':'0');}catch(e){}
 }
-try{if(localStorage.getItem(BGM_OPEN_KEY)==='1')bgmToggleList(true);}catch(e){}
+try{localStorage.removeItem('xzBgmListOpen');}catch(e){}
 _bgmBuf.forEach(a=>{
   a.addEventListener('ended',()=>{if(a===_bgmActive()){_bgmNextTrack();}});
   a.addEventListener('play',_syncBgmBtn);
@@ -1969,6 +1972,7 @@ function plTogglePanel(){
   const opening=panel.classList.contains('hidden');
   panel.classList.toggle('hidden');
   if(opening){
+    bgmToggleList(false);
     plRender();
     // Snap panel's BOTTOM to just above the float button group (one-time on open only),
     // so later growth (wake-lock note, BGM list) extends upward; cap height to the space above
