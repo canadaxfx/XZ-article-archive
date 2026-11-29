@@ -566,7 +566,7 @@ h1 .hi{font-style:italic;font-weight:700;color:var(--gold)}
 /* ===== PLAYLIST PLAYER ===== */
 #plFloatBtn{font-size:20px;width:68px;height:68px;overflow:visible}
 #plFloatBadge{position:absolute;top:-3px;right:-3px;background:#ef4444;color:#fff;border-radius:10px;font-size:10px;font-weight:700;padding:1px 5px;min-width:18px;text-align:center;display:none;line-height:1.6}
-.pl-panel{position:fixed;width:300px;max-height:540px;background:var(--surface);border-radius:12px;box-shadow:0 6px 28px rgba(0,0,0,.28);z-index:9600;display:flex;flex-direction:column;overflow:hidden;bottom:160px;right:16px;transition:opacity .2s}
+.pl-panel{position:fixed;width:300px;max-height:540px;max-height:min(540px,calc(100dvh - 20px));background:var(--surface);border-radius:12px;box-shadow:0 6px 28px rgba(0,0,0,.28);z-index:9600;display:flex;flex-direction:column;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;bottom:160px;right:16px;transition:opacity .2s}
 .pl-panel.hidden{display:none}
 .pl-panel-hd{display:flex;align-items:center;gap:8px;padding:11px 14px;background:linear-gradient(135deg,#1e2a40,#111827);border-radius:12px 12px 0 0;color:#fff;font-size:13px;font-weight:700;flex-shrink:0}
 .pl-panel-title{flex:1;letter-spacing:.2px}
@@ -641,8 +641,11 @@ h1 .hi{font-style:italic;font-weight:700;color:var(--gold)}
 .pl-timer-disp{font-size:12px;font-weight:700;color:var(--gold);font-variant-numeric:tabular-nums;flex:1;text-align:right;letter-spacing:.03em}
 .pl-timer-x{background:none;border:none;color:#9ca3af;font-size:15px;cursor:pointer;padding:0;line-height:1;flex-shrink:0}
 .pl-timer-x:hover{color:#374151}
-.pl-wakelock-note{display:none;font-size:10px;color:#9ca3af;padding:3px 10px 5px;text-align:center}
-.pl-wakelock-note.vis{display:block;color:var(--gold)}
+.pl-wakelock-note{display:none;gap:8px;align-items:flex-start;color:#92400e;background:#fef3c7;border:1.5px solid #f59e0b;border-radius:8px;padding:7px 10px;margin:4px 8px 6px;text-align:left}
+.pl-wakelock-note.vis{display:flex}
+.pl-wakelock-note .wl-ic{font-size:16px;line-height:1.2;flex-shrink:0}
+.pl-wakelock-note .wl-title{font-size:13px;font-weight:700;line-height:1.35}
+.pl-wakelock-note .wl-body{font-size:11.5px;font-weight:500;line-height:1.4;margin-top:2px}
 .pl-nav-btn{background:none;border:1.5px solid rgba(80,80,80,0.5);color:rgba(55,65,81,1);border-radius:6px;padding:1.5px 6px;font-size:11.5px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;transition:background .15s}
 .pl-nav-btn:hover{background:rgba(80,80,80,0.13)}
 .pl-nav-btn:disabled{opacity:.2;cursor:default}
@@ -900,7 +903,13 @@ if (location.hostname.includes('github.io') && !localStorage.getItem('cfBannerDi
       <button class="pl-timer-x" id="plTimerX" onclick="plTimerCancel()" style="display:none" title="取消定时">×</button>
     </div>
   </div>
-  <div class="pl-wakelock-note" id="plWakeLockNote">📱 屏幕常亮中 — 如屏幕手动关闭则定时和朗读不可用<br><span style="font-size:9px;opacity:0.8">Screen is kept on — locking it will pause TTS &amp; timer</span></div>
+  <div class="pl-wakelock-note" id="plWakeLockNote">
+    <span class="wl-ic">⚠️</span>
+    <div>
+      <div class="wl-title">请勿锁屏 · Keep screen on</div>
+      <div class="wl-body">锁屏后朗读和定时将停止<br>Locking the screen stops TTS &amp; timer</div>
+    </div>
+  </div>
 </div>
 
 <!-- Reader Help Modal -->
@@ -1961,14 +1970,18 @@ function plTogglePanel(){
   panel.classList.toggle('hidden');
   if(opening){
     plRender();
-    // Snap panel to just above the float button group (one-time on open only)
+    // Snap panel's BOTTOM to just above the float button group (one-time on open only),
+    // so later growth (wake-lock note, BGM list) extends upward; cap height to the space above
+    // and let the panel scroll — on short screens (iPhone SE) it was clipped at the bottom.
     const group=document.getElementById('floatBtnGroup');
     if(group){
+      const vh=window.innerHeight;
       const rect=group.getBoundingClientRect();
-      const panelH=panel.offsetHeight||420;
-      const top=Math.max(10,Math.min(rect.top-panelH-8,window.innerHeight-panelH-10));
-      panel.style.top=top+'px';
-      panel.style.bottom='auto';
+      let bottom=Math.max(10,vh-rect.top+8);
+      if(vh-bottom-10<320)bottom=10; // too little room above the buttons: use the full screen height
+      panel.style.bottom=bottom+'px';
+      panel.style.top='auto';
+      panel.style.maxHeight=Math.min(540,vh-bottom-10)+'px';
     }
   }
 }
@@ -2309,6 +2322,13 @@ window.addEventListener('scroll',()=>{document.getElementById('backToTopFloat').
   document.addEventListener('touchmove',onMove,{passive:false});
   document.addEventListener('mouseup',onEnd);
   document.addEventListener('touchend',onEnd);
+  // Re-fit to the screen on resize (rotation, browser bar, DevTools device switch); uses the saved
+  // spot, not the clamped one, so the buttons go back to where the visitor put them when there's room.
+  window.addEventListener('resize',()=>{
+    if(group.style.bottom!=='auto')return;
+    const want=parseFloat(localStorage.getItem('xzFloatTop'))||parseFloat(group.style.top);
+    group.style.top=clamp(want,margin,window.innerHeight-group.offsetHeight-margin)+'px';
+  },{passive:true});
 })();
 window.addEventListener('resize',()=>{document.querySelectorAll('.year-group').forEach(g=>syncRowTickers(g));},{passive:true});
 
