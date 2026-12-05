@@ -47,7 +47,17 @@
             "https://assets.xz-studio-gallery.com/articles/images/20191123_旁观娱乐丨肖战_奇迹不是一夜诞生的/img_02.jpg"
         ],
         "source_name": "南方人物周刊",
-        "pinned_news": true
+        "pinned_news": true,
+        "extra_links": [
+            {
+                "label": "意林杂志网",
+                "url": "https://www.yilinzazhi.com/2020/2020_01/yili20200111.html"
+            }
+        ],
+        "snapshots": [
+            "https://assets.xz-studio-gallery.com/articles/20191123_旁观娱乐丨肖战_奇迹不是一夜诞生的_01.png",
+            "https://assets.xz-studio-gallery.com/articles/20191123_旁观娱乐丨肖战_奇迹不是一夜诞生的_02.png"
+        ]
     },
     {
         "id": 12,
