@@ -1,0 +1,16 @@
+{
+  "name": "肖战文章存档 · XZ Article Archive",
+  "short_name": "肖战文章存档",
+  "description": "肖战相关文章存档 · Xiao Zhan article archive",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "lang": "zh-CN",
+  "background_color": "#0B0708",
+  "theme_color": "#0B0708",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
