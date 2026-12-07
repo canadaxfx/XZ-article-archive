@@ -533,13 +533,18 @@ h1{white-space:nowrap}
 #reportModal .rclose{position:absolute;top:12px;right:14px;width:28px;height:28px;border-radius:50%;border:none;background:rgba(0,0,0,0.08);color:#888;font-size:18px;cursor:pointer;display:flex;align-items:center;justify-content:center}
 
 /* ===== HUB CARD ===== */
+/* hub card follows the theme (was fixed gold 200,168,75 until 2026-12-07); themes whose accent is too dark for the footer get a lighter shade */
+.hub-card{--hub-rgb:var(--gold-rgb)}
+[data-theme="exit"] .hub-card{--hub-rgb:224,112,112}
+[data-theme="washi-garnet"] .hub-card{--hub-rgb:232,150,160}
+[data-theme="washi-slate"] .hub-card{--hub-rgb:165,185,220}
 .hub-card{position:relative;display:inline-block;padding:14px 22px;text-decoration:none;color:inherit;transition:opacity .2s,transform .15s;max-width:300px;width:100%;cursor:pointer}
 .hub-card:hover{opacity:.9;transform:translateY(-3px)}
-.hub-card:hover .hc-corner{border-color:rgba(200,168,75,0.95)}
-.hub-card:hover .hub-cta{color:rgba(200,168,75,0.95)}
+.hub-card:hover .hc-corner{border-color:rgba(var(--hub-rgb),0.95)}
+.hub-card:hover .hub-cta{color:rgba(var(--hub-rgb),0.95)}
 .hub-card:active{transform:scale(0.97);opacity:.75}
-.hub-card:active .hc-corner{border-color:rgba(200,168,75,0.95)}
-.hc-corner{position:absolute;width:13px;height:13px;border-color:rgba(200,168,75,0.6);border-style:solid;transition:border-color .2s}
+.hub-card:active .hc-corner{border-color:rgba(var(--hub-rgb),0.95)}
+.hc-corner{position:absolute;width:13px;height:13px;border-color:rgba(var(--hub-rgb),0.6);border-style:solid;transition:border-color .2s}
 .hc-tl{top:0;left:0;border-width:2px 0 0 2px}
 .hc-tr{top:0;right:0;border-width:2px 2px 0 0}
 .hc-bl{bottom:0;left:0;border-width:0 0 2px 2px}
@@ -2562,8 +2567,8 @@ document.getElementById('reportModal').addEventListener('click',function(e){if(e
       <span class="hc-corner hc-tl"></span>
       <span class="hc-corner hc-tr"></span>
       <div style="font-size:14px;font-weight:700;color:rgba(255,255,255,0.95);margin-bottom:3px">🌐 Xiao Zhan Universe ↗</div>
-      <div style="font-size:11px;color:rgba(200,168,75,0.85);margin-bottom:6px">肖战粉丝站 · 全站导航</div>
-      <div class="hub-cta" style="font-size:11px;color:rgba(200,168,75,0.8);line-height:1.6;transition:color .2s">Galleries · Articles · Social Media<br>Explore all fan sites &nbsp;→</div>
+      <div style="font-size:11px;color:rgba(var(--hub-rgb),0.85);margin-bottom:6px">肖战粉丝站 · 全站导航</div>
+      <div class="hub-cta" style="font-size:11px;color:rgba(var(--hub-rgb),0.8);line-height:1.6;transition:color .2s">Galleries · Articles · Social Media<br>Explore all fan sites &nbsp;→</div>
       <span class="hc-corner hc-bl"></span>
       <span class="hc-corner hc-br"></span>
     </a>
