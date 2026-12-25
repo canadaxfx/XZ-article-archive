@@ -438,17 +438,18 @@ h1{white-space:nowrap}
 .empty-icon{font-size:44px;opacity:.28;margin-bottom:14px}
 #emptyState p{font-size:15px}
 
-/* ===== MODAL ===== */
-#articleModal{position:fixed;inset:0;z-index:9500;background:rgba(0,0,0,0.75);backdrop-filter:blur(10px);display:none;align-items:center;justify-content:center;padding:20px}
-#articleModal.open{display:flex}
-.modal-inner{background:var(--surface);border-radius:16px;max-width:800px;width:100%;margin:auto;position:relative;box-shadow:0 28px 90px rgba(0,0,0,0.5);overflow-y:auto;overflow-x:hidden;max-height:90vh}
+/* ===== ARTICLE PAGE (full-screen reading view; ids/classes keep their old "modal" names) ===== */
+#articleModal{position:fixed;inset:0;z-index:9500;background:linear-gradient(var(--surface),var(--surface)),#fff;display:none}
+#articleModal.open{display:block}
+.modal-inner{flex:1;min-height:0;width:100%;position:relative;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;outline:none}
 .modal-inner::-webkit-scrollbar{width:10px}
 .modal-inner::-webkit-scrollbar-track{background:#f0f0f2;border-radius:5px}
 .modal-inner::-webkit-scrollbar-thumb{background:#c0c0cc;border-radius:5px;border:2px solid #f0f0f2}
 .modal-inner::-webkit-scrollbar-thumb:hover{background:#9090a8}
-#modalWrapper{position:relative;max-width:800px;width:100%;margin:auto;}
-.modal-close{position:absolute;top:12px;right:12px;z-index:10;width:34px;height:34px;border-radius:50%;border:none;background:rgba(255,255,255,0.92);color:rgba(0,0,0,0.55);font-size:20px;cursor:pointer;display:flex;align-items:center;justify-content:center;line-height:1;transition:background .15s,color .15s;box-shadow:0 2px 8px rgba(0,0,0,0.18)}
-.modal-close:hover{background:#fff;color:rgba(0,0,0,0.85)}
+#modalWrapper{height:100%;display:flex;flex-direction:column}
+.art-bar{flex-shrink:0;display:flex;align-items:center;height:46px;padding:0 max(8px,calc((100% - 780px)/2));border-bottom:1px solid var(--border)}
+.modal-close{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 12px;border:none;border-radius:10px;background:none;color:#2a2a3a;font-size:14px;font-weight:600;font-family:inherit;cursor:pointer;transition:background .15s}
+.modal-close:hover{background:rgba(0,0,0,0.07)}
 #modalTtsBtn{padding:4px 12px;border-radius:10px;border:1px solid #d0d0da;background:#f0f0f4;color:#555;font-size:12px;cursor:pointer;display:inline-flex;align-items:center;gap:4px;transition:all .15s;font-family:inherit;white-space:nowrap;flex-shrink:0}
 #modalTtsBtn:hover{background:#e4e4ee;color:#111;border-color:#aaa}
 .modal-tts-row{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
@@ -458,12 +459,12 @@ h1{white-space:nowrap}
 #ttsIosNotice button{flex-shrink:0;border:none;background:none;cursor:pointer;color:#92400e;font-size:14px;padding:0;line-height:1}
 #modalProgress{position:sticky;top:0;left:0;height:3px;width:0%;background:var(--gold);z-index:9;border-radius:0 2px 2px 0;transition:width .08s linear;}
 /* Modal hero — title-as-visual (matches card hero) */
-.modal-hero{position:relative;min-height:90px;background:var(--grad-red);overflow:hidden;padding:10px 20px 12px;display:flex;flex-direction:column;justify-content:space-between}
-.modal-hero::before{content:'〝';position:absolute;top:-24px;right:10px;font-family:'Cormorant Garamond',Georgia,serif;font-size:150px;line-height:1;font-style:italic;color:rgba(255,255,255,0.06);pointer-events:none;user-select:none}
+.modal-hero{position:relative;min-height:90px;background:var(--grad-red);overflow:hidden;padding:10px max(20px,calc((100% - 752px)/2)) 12px;display:flex;flex-direction:column;justify-content:space-between}
+.modal-hero::before{content:'〝';position:absolute;top:-24px;right:max(10px,calc((100% - 780px)/2));font-family:'Cormorant Garamond',Georgia,serif;font-size:150px;line-height:1;font-style:italic;color:rgba(255,255,255,0.06);pointer-events:none;user-select:none}
 .modal-hero::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0.22) 0%,transparent 55%);pointer-events:none}
 .modal-hero-top{display:flex;flex-direction:column;align-items:flex-start;gap:6px;position:relative;z-index:2;padding-right:50px}
 .modal-hero-title{font-family:"FangSong","STFangsong",Georgia,serif;font-size:clamp(1rem,2vw,1.35rem);font-weight:700;font-style:normal;line-height:1.3;color:rgba(255,255,255,0.97);text-shadow:0 2px 18px rgba(0,0,0,0.55);position:relative;z-index:1;padding-right:44px;margin-top:18px}
-.modal-body{padding:12px 24px 20px}
+.modal-body{max-width:800px;margin:0 auto;padding:12px 24px 120px}
 .modal-meta{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:13px;color:#666;margin-bottom:10px;padding-bottom:10px;border-bottom:1px solid var(--border)}
 .modal-meta a{color:inherit;text-decoration:none;white-space:pre-line}
 .modal-meta a:hover{text-decoration:underline}
@@ -504,7 +505,7 @@ h1{white-space:nowrap}
 .mv-frame:hover .mv-play{background:rgba(var(--gold-rgb),.92)}
 .modal-video-item video{display:block;margin:0 auto;max-height:320px;max-width:100%;width:auto;border-radius:8px;background:#000}
 .modal-archived{margin-top:20px;padding-top:14px;border-top:1px solid var(--border);font-size:12px;color:#bbb;text-align:center}
-@media(max-width:600px){.modal-body{padding:16px 16px 24px}.modal-src{margin-left:0}}
+@media(max-width:600px){.modal-body{padding:16px 16px 120px}.modal-src{margin-left:0}}
 
 /* ===== FOOTER ===== */
 .site-footer{background:linear-gradient(160deg,var(--bg-dark) 0%,var(--bg-mid) 100%);color:white;padding:10px 0 24px;margin-top:40px;text-align:center;font-size:0.8rem}
@@ -568,6 +569,10 @@ h1{white-space:nowrap}
 [data-theme="washi-garnet"] #plFloatBtn .float-top-text,[data-theme="washi-slate"] #plFloatBtn .float-top-text{color:rgba(255,255,255,0.92)}
 @media(max-width:768px){#floatBtnGroup{right:8px}.float-btn{width:50px;height:50px;font-size:18px}}
 @media(min-width:768px){.row-title.rt-scrolling .rt-track{animation:none;}}
+
+/* article page on narrower screens: buttons step aside while reading down, return on scroll up */
+#floatBtnGroup{transition:opacity .2s}
+#floatBtnGroup.reading-hide{opacity:0;pointer-events:none}
 
 /* ===== PLAYLIST PLAYER ===== */
 #plFloatBtn{font-size:20px;width:68px;height:68px;overflow:visible}
@@ -806,12 +811,12 @@ if (location.hostname.includes('github.io') && !localStorage.getItem('cfBannerDi
 </main>
 </div><!-- end contentArea -->
 
-<!-- Modal (for featured card clicks) -->
+<!-- Article page (full-screen, opened from rows and featured cards; link = #YEAR-ID) -->
 <div id="articleLinksPop"></div>
-<div id="articleModal" role="dialog" aria-modal="true">
+<div id="articleModal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
   <div id="modalWrapper">
-    <button class="modal-close" id="modalClose">×</button>
-    <div class="modal-inner">
+    <div class="art-bar"><button class="modal-close" id="modalClose"><span aria-hidden="true">←</span> 返回列表 Back</button></div>
+    <div class="modal-inner" tabindex="-1">
       <div id="modalProgress"></div>
       <div id="ttsIosNotice"><span>⚠️ iOS Safari 不支持自动连续朗读，部分内容可能中断。建议在电脑端使用此功能。</span><button onclick="document.getElementById('ttsIosNotice').classList.remove('vis')" aria-label="关闭">×</button></div>
       <div class="modal-hero" id="mHero">
@@ -1420,7 +1425,19 @@ function _showArticleLinksPop(btn,links){
   pop.style.top=top+'px';
   setTimeout(()=>document.addEventListener('click',()=>{pop.style.display='none';},{once:true}),0);
 }
-function openModal(id,year){
+/* Each article has its own link (#YEAR-ID). Opening one adds a history entry, so the browser/phone
+   Back button returns to the list, which stays untouched underneath (same spot, same filters). */
+const _siteTitle=document.title;
+function _articleFromHash(){
+  const m=/^#(\d{4})-(\d+)$/.exec(location.hash);
+  return m?ALL.find(x=>x.id===+m[2]&&String(x.year)===m[1]):null;
+}
+function _syncArticleToHash(){
+  const a=_articleFromHash();
+  if(a)openModal(a.id,a.year,true);else _hideArticle();
+}
+window.addEventListener('popstate',_syncArticleToHash);
+function openModal(id,year,fromLink){
   const a=ALL.find(x=>x.id===id&&String(x.year)===String(year));if(!a)return;
   const pt=p(a.platform);
   document.getElementById('mTitle').textContent=a.title||'';
@@ -1483,16 +1500,29 @@ function openModal(id,year){
   else{mediaEl.innerHTML='';mediaEl.style.display='none';}
   document.getElementById('mArchived').textContent=`存档于 Archived: ${a.archived_at}`;
   const _mi=document.querySelector('.modal-inner');
-  _mi.scrollTop=0;
   document.getElementById('modalProgress').style.width='0%';
+  if(!fromLink)history.pushState({article:1},'','#'+a.year+'-'+a.id);
+  document.title=(a.title||a.author||'')+' · XZ Article Archive';
   document.getElementById('articleModal').classList.add('open');
   document.body.style.overflow='hidden';
+  _mi.scrollTop=0;
+  _mi.focus({preventScroll:true});
   _modalArticle=a;
   _syncModalAddBtn();
   _syncPlayBar();
 }
 function closeModal(){
+  if(!document.getElementById('articleModal').classList.contains('open'))return;
+  _hideArticle();
+  // opened from the list: step back to it; opened from a shared link: just drop the #link
+  if(history.state&&history.state.article)history.back();
+  else history.replaceState(null,'',location.pathname+location.search);
+}
+function _hideArticle(){
+  if(!document.getElementById('articleModal').classList.contains('open'))return;
   document.getElementById('articleModal').classList.remove('open');
+  document.getElementById('floatBtnGroup').classList.remove('reading-hide');
+  document.title=_siteTitle;
   document.body.style.overflow='';
   if('speechSynthesis' in window&&!_plPlaying) _ttsReset();
   document.getElementById('ttsIosNotice').classList.remove('vis');
@@ -1513,7 +1543,6 @@ function _mvActivate(frame){
   const pr=v.play&&v.play(); if(pr&&pr.catch)pr.catch(()=>{});
 }
 document.getElementById('modalClose').addEventListener('click',closeModal);
-document.getElementById('articleModal').addEventListener('click',e=>{if(e.target===document.getElementById('articleModal'))closeModal();});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal();});
 
 /* ===== TTS ===== */
@@ -2251,9 +2280,15 @@ function _showToast(msg){
   clearTimeout(t._tid);t._tid=setTimeout(()=>t.style.opacity='0',2000);
 }
 
+let _readTop=0;
 document.querySelector('.modal-inner').addEventListener('scroll',function(){
   const max=this.scrollHeight-this.clientHeight;
   document.getElementById('modalProgress').style.width=max>0?(this.scrollTop/max*100)+'%':'0%';
+  const d=this.scrollTop-_readTop;
+  if(Math.abs(d)<8)return;
+  _readTop=this.scrollTop;
+  document.getElementById('floatBtnGroup').classList.toggle('reading-hide',
+    d>0&&_readTop>80&&window.innerWidth<=1000&&document.getElementById('plPanel').classList.contains('hidden'));
 });
 
 /* ===== SEARCH ===== */
@@ -2393,6 +2428,7 @@ function eh(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').r
   ALL=await loadData();
   buildDateSelects(ALL);
   render();
+  _syncArticleToHash(); // opened from an article link
   const latest=ALL.map(a=>a.archived_at||'').filter(Boolean).sort().at(-1);
   if(latest) document.getElementById('last-updated').textContent='更新于 '+latest;
 })();
