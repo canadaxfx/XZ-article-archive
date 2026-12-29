@@ -1370,8 +1370,9 @@ function _platColorFromUrl(url){
 // Absent/false => it's a source link (default; keeps every pre-existing entry a source).
 function _articleSources(a){
   const s=[];
-  if(a.url) s.push({label:_platLabel(a)+' 原文',url:a.url});
+  if(a.url) s.push({label:_platLabel(a),url:a.url});
   (a.extra_links||[]).forEach(l=>{if(l.url&&!l.attached) s.push(l);});
+  if(a.url&&s.length===1) s[0].label+=' 原文';   // only on the single-link button, not in the 多来源 menu
   return s;
 }
 function _articleAttached(a){return (a.extra_links||[]).filter(l=>l.url&&l.attached);}
@@ -1415,6 +1416,8 @@ function _buildSnapshotBtn(a){
 }
 function _showArticleLinksPop(btn,links){
   const pop=document.getElementById('articleLinksPop');
+  if(pop.style.display==='flex'&&pop._btn===btn){pop.style.display='none';return;}   // second tap closes it
+  pop._btn=btn;
   pop.innerHTML=links.map(l=>`<a href="${eh(l.url)}" target="_blank" rel="noopener">${eh(l.label)}</a>`).join('');
   pop.style.display='flex';
   const r=btn.getBoundingClientRect();
@@ -1423,8 +1426,12 @@ function _showArticleLinksPop(btn,links){
   if(top<8) top=r.bottom+8;
   pop.style.left=Math.max(8,Math.min(left,window.innerWidth-pw-8))+'px';
   pop.style.top=top+'px';
-  setTimeout(()=>document.addEventListener('click',()=>{pop.style.display='none';},{once:true}),0);
 }
+// A tap anywhere except on the button that opened the menu closes it.
+document.addEventListener('click',e=>{
+  const pop=document.getElementById('articleLinksPop');
+  if(!(pop._btn&&pop._btn.contains(e.target))) pop.style.display='none';
+});
 /* Each article has its own link (#YEAR-ID). Opening one adds a history entry, so the browser/phone
    Back button returns to the list, which stays untouched underneath (same spot, same filters). */
 const _siteTitle=document.title;
